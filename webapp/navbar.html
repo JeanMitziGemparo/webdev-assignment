@@ -72,6 +72,10 @@
             <input type="text" id="datepicker" name="signupBirthdate" class="form-control" required placeholder="Select your birthdate" >
           </div>
           <div class="mb-3">
+            <label for="signupAddress" class="form-label">Address</label>
+            <input type="text" id="signupAddress" name="signupAddress" class="form-control" required placeholder="Enter your complete address">
+          </div>
+          <div class="mb-3">
             <label for="signupEmail" class="form-label">Email address</label>
             <input type="email" id="signupEmail" name="signupEmail" class="form-control" required placeholder="Enter your email">
           </div>
@@ -163,9 +167,14 @@ $(document).ready(function() {
   });
 
   $.validator.addMethod("contactcheck", function(value, element) {
-    return /^[0-9+\-\s()]+$/.test(value);
+    return /^[0-9+]+$/.test(value);
   });
 
+  $("#signupContact").on("input", function() {
+  if (this.value.length > 13) {
+    this.value = this.value.slice(0, 13);
+  }
+});
 
   $("#loginForm").validate({
     rules: {
@@ -196,6 +205,7 @@ $(document).ready(function() {
     rules: {
         signupFirstName: {required: true, minlength: 2, noSpace: true},
         signupLastName: {required: true, minlength: 2, noSpace: true},
+        signupAddress: {required: true, noSpace: true},
         signupEmail: {required: true, emailcheck: true, noSpace: true},
         signupContact: {required: true, contactcheck: true, minlength:11, maxlength:12, noSpace: true},
         signupBirthdate: {required: true, maxDate: true, noSpace: true},
@@ -203,32 +213,36 @@ $(document).ready(function() {
         confirmPassword: {required: true, equalTo: "#signupPassword", noSpace: true}
     },
     messages: {
-        signupFirstName: {required: "Please enter your first name",minlength: "First name must be at least 2 characters long"},
-        signupLastName: {required: "Please enter your last name",minlength: "Last name must be at least 2 characters long"},
-        signupEmail: {required: "Please enter your email address",emailcheck: "Please enter a valid email address"},
+        signupFirstName: {required: "Please enter your first name",minlength: "First name must be at least 2 characters long", noSpace: "First name cannot be empty or spaces only."},
+        signupLastName: {required: "Please enter your last name",minlength: "Last name must be at least 2 characters long", noSpace: "Last name cannot be empty or spaces only."},
+        signupAddress: {required: "Please enter your address", noSpace: "Address cannot be empty or spaces only.", noSpace: "This field cannot be empty or spaces only."},
+        signupEmail: {required: "Please enter your email address",emailcheck: "Please enter a valid email address", noSpace: "Email cannot be empty or spaces only."},
         signupContact: {
             required: "Please enter your contact number",
             contactcheck: "Please enter a valid contact number",
             minlength: "Contact number must be at least 11 digits",
-            maxlength: "Contact number must not exceed 12 digits"
+            maxlength: "Contact number must not exceed 12 digits",
+            noSpace: "Contact number cannot be empty or spaces only."
         },
         signupBirthdate: {
             required: "Please select your birthdate",
-            maxDate: "You must be at least 18 years old"
+            maxDate: "You must be at least 18 years old",
+            noSpace: "Birthdate cannot be empty or spaces only."
         },
         signupPassword: {
             required: "Please provide a password",
-            minlength: "Password must be at least 8 characters long"
+            minlength: "Password must be at least 8 characters long",
+            noSpace: "Password cannot be empty or spaces only."
         },
         confirmPassword: {
             required: "Please confirm your password",
-            equalTo: "Passwords do not match"
+            equalTo: "Passwords do not match",
+            noSpace: "Confirm Password cannot be empty or spaces only."
         }
     },
      errorClass: "text-danger",
      errorElement: "div",
       submitHandler: function(form) {
-        // Reset form fields
         form.reset();
         const toast = new bootstrap.Toast($("#signupSuccessToast")[0], {
         autohide: true
