@@ -129,6 +129,13 @@
 
 <script>
 $(document).ready(function() {
+
+    $("#signupForm, #loginForm").on("submit", function() {
+  $(this).find("input, textarea").each(function() {
+    $(this).val($.trim($(this).val()));
+  });
+});
+
   // Switch to Signup form
   $("#showSignup").click(function(e) {
     e.preventDefault();
@@ -145,6 +152,10 @@ $(document).ready(function() {
     $("#modalTitle").text("Login");
   });
 
+
+  $.validator.addMethod("noSpace", function(value, element) {
+  return value.trim().length > 0;
+  }, "This field cannot be empty or spaces only.");
 
 
   $.validator.addMethod("emailcheck", function(value, element) {
@@ -183,13 +194,13 @@ $(document).ready(function() {
 
   $("#signupForm").validate({
     rules: {
-        signupFirstName: {required: true, minlength: 2 },
-        signupLastName: {required: true, minlength: 2},
-        signupEmail: {required: true, emailcheck: true},
-        signupContact: {required: true, contactcheck: true, minlength:11, maxlength:12},
-        signupBirthdate: {required: true},
-        signupPassword: {required: true, minlength: 8},
-        confirmPassword: {required: true, equalTo: "#signupPassword"}
+        signupFirstName: {required: true, minlength: 2, noSpace: true},
+        signupLastName: {required: true, minlength: 2, noSpace: true},
+        signupEmail: {required: true, emailcheck: true, noSpace: true},
+        signupContact: {required: true, contactcheck: true, minlength:11, maxlength:12, noSpace: true},
+        signupBirthdate: {required: true, maxDate: true, noSpace: true},
+        signupPassword: {required: true, minlength: 8, noSpace: true},
+        confirmPassword: {required: true, equalTo: "#signupPassword", noSpace: true}
     },
     messages: {
         signupFirstName: {required: "Please enter your first name",minlength: "First name must be at least 2 characters long"},

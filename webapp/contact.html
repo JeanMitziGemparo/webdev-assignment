@@ -70,11 +70,22 @@
 
 <script>
 $(document).ready(function () {
+
+  $.validator.addMethod("noSpace", function(value, element) {
+  return value.trim().length > 0;
+  }, "This field cannot be empty or spaces only.");
+
+  $("#contactForm").on("submit", function() {
+  $(this).find("input, textarea").each(function() {
+    $(this).val($.trim($(this).val()));
+  });
+});
+
   $("#contactForm").validate({
     rules: {
-      name: { required: true, minlength: 2 },
-      email: { required: true, email: true },
-      message: { required: true, minlength: 10 }
+      name: { required: true, minlength: 2, noSpace: true },
+      email: { required: true, email: true, noSpace: true },
+      message: { required: true, minlength: 10, noSpace: true}
     },
     messages: {
       name: {
