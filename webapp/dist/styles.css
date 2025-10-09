@@ -1320,6 +1320,18 @@ body {
 .navbar .navbar-brand { /*daisy daze logo */
   color: #866ec7 !important;
 }
+.lead .heroFlower{
+  background: linear-gradient(45deg, #f06292, #866ec7);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.display-4 {
+  font-family: cursive;
+}
+.lead {
+  font-family: cursive;
+  font-size: x-large;
+}
 .navbar .nav-link {
   color: #866ec7 !important; /* mga menu sa navbar */
 }
@@ -1353,6 +1365,34 @@ body {
   -o-object-fit: cover;
      object-fit: cover;    /* crops the image */
   border-radius: 10px;  
+}
+.modal-header {
+  background-color: #ffd7e8; /* header ng login/signup modal */
+  color: black;
+  border-top-left-radius: 15px;
+  border-top-right-radius: 15px;
+}
+.modal-title {
+  font-weight: bold;
+  padding-left: 10px;
+}
+.btn.btn-login {
+  background-color: #ffd7e8 !important; 
+  color: black;
+  border: none;
+}
+#showSignup, #showLogin {
+  color: #866ec7 !important;
+}
+.btn.btn-signup {
+  background-color: #ffd7e8  !important; 
+  color: black;
+  border: none;
+}
+.btn.btn-sendMessage, .btn.btn-checkout {
+  background-color: #866ec7 !important; 
+  color: black;
+  border: none;
 }
 
 

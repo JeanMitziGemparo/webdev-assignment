@@ -11,24 +11,13 @@
 <body>
 
   <!-- NAVBAR -->
-  <nav class="navbar navbar-expand-lg navbar-light bg-light shadow-sm">
-  <div class="container">
-    <a class="navbar-brand fw-bold text-success" href="./bootstrap.html">Daisy Daze</a>
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-      <span class="navbar-toggler-icon"></span>
-    </button>
-    <div class="collapse navbar-collapse" id="navbarNav">
-      <ul class="navbar-nav ms-auto">
-        <li class="nav-item"><a class="nav-link active" href="./bootstrap.html">Home</a></li>
-        <li class="nav-item"><a class="nav-link" href="./product.html">Products</a></li>
-        <li class="nav-item"><a class="nav-link" href="./about.html">About</a></li>
-        <li class="nav-item"><a class="nav-link" href="./contact.html">Contact</a></li>
-        <li class="nav-item"><a class="nav-link" href="./cart.html">🛒 Cart</a></li>
-      </ul>
-    </div>
-  </div>
-</nav>
-
+ <div id="navbarContainer"></div>
+ <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+  $(function() {
+    $("#navbarContainer").load("navbar.html");
+  });
+</script>
 
   <!-- HERO -->
   <header class="position-relative text-center text-white py-5" 
@@ -41,7 +30,7 @@
   <!-- Content -->
   <div class="container position-relative">
     <h1 class="display-4">Welcome to Daisy Daze</h1>
-    <p class="lead">Color your days with <i>Flowers</i></p>
+    <p class="lead">Color your days with <i class="heroFlower">Flowers</i></p>
   </div>
 </header>
 

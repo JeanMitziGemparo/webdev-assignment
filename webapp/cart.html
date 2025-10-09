@@ -10,21 +10,14 @@
 </head>
 <body>
 
-  <!-- Navbar -->
-  <nav class="navbar navbar-expand-lg navbar-light bg-light shadow-sm">
-    <div class="container">
-      <a class="navbar-brand fw-bold text-success" href="./bootstrap.html">Daisy Daze</a>
-      <div class="collapse navbar-collapse" id="navbarNav">
-        <ul class="navbar-nav ms-auto">
-          <li class="nav-item"><a class="nav-link" href="./bootstrap.html">Home</a></li>
-          <li class="nav-item"><a class="nav-link" href="./product.html">Flowers</a></li>
-          <li class="nav-item"><a class="nav-link" href="./about.html">About</a></li>
-          <li class="nav-item"><a class="nav-link" href="./contact.html">Contact</a></li>
-          <li class="nav-item"><a class="nav-link active" href="./cart.html">🛒 Cart</a></li>
-        </ul>
-      </div>
-    </div>
-  </nav>
+   <!-- NAVBAR -->
+ <div id="navbarContainer"></div>
+ <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+  $(function() {
+    $("#navbarContainer").load("navbar.html");
+  });
+</script>
 
   <!-- Cart Section -->
   <section class="container py-5">
@@ -41,38 +34,16 @@
       </thead>
       <tbody>
         <tr>
-          <td>Red Roses</td>
-          <td>₱499</td>
-          <td><input type="number" class="form-control text-center" value="1" min="1"></td>
-          <td>₱499</td>
-          <td><button class="btn btn-danger btn-sm">Remove</button></td>
-        </tr>
-        <tr>
-          <td>Sunflower Bouquet</td>
-          <td>₱399</td>
-          <td><input type="number" class="form-control text-center" value="1" min="1"></td>
-          <td>₱399</td>
-          <td><button class="btn btn-danger btn-sm">Remove</button></td>
-        </tr>
-        <tr>
-          <td>Tulips</td>
-          <td>₱459</td>
-          <td><input type="number" class="form-control text-center" value="1" min="1"></td>
-          <td>₱459</td>
-          <td><button class="btn btn-danger btn-sm">Remove</button></td>
-        </tr>
-        <tr>
-          <td colspan="3" class="text-end fw-bold">Grand Total</td>
-          <td colspan="2" class="fw-bold">₱1,357</td>
+          <td colspan="5"> Your cart is empty! </td>
         </tr>
       </tbody>
     </table>
     <div class="text-end">
-      <a href="./checkout.html" class="btn btn-success">Proceed to Checkout</a>
+      <a href="./checkout.html" class="btn btn-checkout disabled">Proceed to Checkout</a>
     </div>
   </section>
 
-  <footer class="bg-dark text-white text-center py-3">
+  <footer class="bg-dark text-white text-center py-3 fixed-bottom">
     <p class="mb-0">&copy; 2024 Daisy Daze. All rights reserved.</p>
 </footer>
 
