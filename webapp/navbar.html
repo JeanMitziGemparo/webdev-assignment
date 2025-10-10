@@ -134,13 +134,14 @@
 <script>
 $(document).ready(function() {
 
-    $("#signupForm, #loginForm").on("submit", function() {
-  $(this).find("input, textarea").each(function() {
-    $(this).val($.trim($(this).val()));
+  // Trim whitespace on submit
+  $("#signupForm, #loginForm").on("submit", function() {
+    $(this).find("input, textarea").each(function() {
+      $(this).val($.trim($(this).val()));
+    });
   });
-});
 
-  // Switch to Signup form
+  // Toggle between Login and Signup forms
   $("#showSignup").click(function(e) {
     e.preventDefault();
     $("#loginForm").addClass("d-none");
@@ -148,7 +149,6 @@ $(document).ready(function() {
     $("#modalTitle").text("Sign Up");
   });
 
-  // Switch back to Login form
   $("#showLogin").click(function(e) {
     e.preventDefault();
     $("#signupForm").addClass("d-none");
@@ -156,113 +156,88 @@ $(document).ready(function() {
     $("#modalTitle").text("Login");
   });
 
-
-  $.validator.addMethod("noSpace", function(value, element) {
-  return value.trim().length > 0;
+  // Custom validation methods
+  $.validator.addMethod("noSpace", function(value) {
+    return value.trim().length > 0;
   }, "This field cannot be empty or spaces only.");
 
+  $.validator.addMethod("emailcheck", function(value) {
+    return /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(value);
+  }, "Please enter a valid email address.");
 
-  $.validator.addMethod("emailcheck", function(value, element) {
-    return /^[a-zA-Z0-9-_]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$/.test(value);
-  });
-
-  $.validator.addMethod("contactcheck", function(value, element) {
+  $.validator.addMethod("contactcheck", function(value) {
     return /^[0-9+]+$/.test(value);
+  }, "Please enter a valid contact number.");
+
+  // Initialize datepicker
+  $("#datepicker").datepicker({
+    changeMonth: true,
+    changeYear: true,
+    yearRange: "-100:2007",
+    dateFormat: "mm/dd/yy",
+    maxDate: "-18y"
   });
 
-  $("#signupContact").on("input", function() {
-  if (this.value.length > 13) {
-    this.value = this.value.slice(0, 13);
-  }
-});
-
+  // LOGIN VALIDATION
   $("#loginForm").validate({
     rules: {
-        loginEmail: {required: true, emailcheck: true},
-        loginPassword: {required: true, minlength: 8}
+      loginEmail: { required: true, emailcheck: true, noSpace: true },
+      loginPassword: { required: true, minlength: 8, noSpace: true }
     },
     messages: {
-        loginEmail: {required: "Please enter your email", emailcheck: "Please enter a valid email address"},
-        loginPassword: {
-            required: "Please provide a password",
-            minlength: "Password must be at least 8 characters long"
-        }
+      loginEmail: {
+        required: "Please enter your email",
+        emailcheck: "Please enter a valid email address"
+      },
+      loginPassword: {
+        required: "Please provide a password",
+        minlength: "Password must be at least 8 characters long"
+      }
     },
     errorClass: "text-danger",
     errorElement: "div",
     submitHandler: function(form) {
-        // Reset form fields
-        form.reset();
-        const toast = new bootstrap.Toast($("#loginSuccessToast")[0], {
-        autohide: true
-      });
+      form.reset();
+      const toast = new bootstrap.Toast($("#loginSuccessToast")[0]);
       toast.show();
-      return false; // prevent reload
+      return false;
     }
-  })
+  });
 
+  // SIGNUP VALIDATION
   $("#signupForm").validate({
     rules: {
-        signupFirstName: {required: true, minlength: 2, noSpace: true},
-        signupLastName: {required: true, minlength: 2, noSpace: true},
-        signupAddress: {required: true, noSpace: true},
-        signupEmail: {required: true, emailcheck: true, noSpace: true},
-        signupContact: {required: true, contactcheck: true, minlength:11, maxlength:12, noSpace: true},
-        signupBirthdate: {required: true, maxDate: true, noSpace: true},
-        signupPassword: {required: true, minlength: 8, noSpace: true},
-        confirmPassword: {required: true, equalTo: "#signupPassword", noSpace: true}
+      signupFirstName: { required: true, minlength: 2, noSpace: true },
+      signupLastName: { required: true, minlength: 2, noSpace: true },
+      signupBirthdate: { required: true, date: true },
+      signupAddress: { required: true, noSpace: true },
+      signupEmail: { required: true, emailcheck: true, noSpace: true },
+      signupContact: { required: true, contactcheck: true, minlength: 11, maxlength: 12 },
+      signupPassword: { required: true, minlength: 8, noSpace: true },
+      confirmPassword: { required: true, equalTo: "#signupPassword", noSpace: true }
     },
     messages: {
-        signupFirstName: {required: "Please enter your first name",minlength: "First name must be at least 2 characters long", noSpace: "First name cannot be empty or spaces only."},
-        signupLastName: {required: "Please enter your last name",minlength: "Last name must be at least 2 characters long", noSpace: "Last name cannot be empty or spaces only."},
-        signupAddress: {required: "Please enter your address", noSpace: "Address cannot be empty or spaces only.", noSpace: "This field cannot be empty or spaces only."},
-        signupEmail: {required: "Please enter your email address",emailcheck: "Please enter a valid email address", noSpace: "Email cannot be empty or spaces only."},
-        signupContact: {
-            required: "Please enter your contact number",
-            contactcheck: "Please enter a valid contact number",
-            minlength: "Contact number must be at least 11 digits",
-            maxlength: "Contact number must not exceed 12 digits",
-            noSpace: "Contact number cannot be empty or spaces only."
-        },
-        signupBirthdate: {
-            required: "Please select your birthdate",
-            maxDate: "You must be at least 18 years old",
-            noSpace: "Birthdate cannot be empty or spaces only."
-        },
-        signupPassword: {
-            required: "Please provide a password",
-            minlength: "Password must be at least 8 characters long",
-            noSpace: "Password cannot be empty or spaces only."
-        },
-        confirmPassword: {
-            required: "Please confirm your password",
-            equalTo: "Passwords do not match",
-            noSpace: "Confirm Password cannot be empty or spaces only."
-        }
+      signupFirstName: "Please enter your first name.",
+      signupLastName: "Please enter your last name.",
+      signupBirthdate: "Please enter a valid birthdate.",
+      signupAddress: "Please enter your address.",
+      signupEmail: "Please enter a valid email.",
+      signupContact: "Please enter a valid contact number.",
+      signupPassword: "Password must be at least 8 characters long.",
+      confirmPassword: "Passwords do not match."
     },
-     errorClass: "text-danger",
-     errorElement: "div",
-      submitHandler: function(form) {
-        form.reset();
-        const toast = new bootstrap.Toast($("#signupSuccessToast")[0], {
-        autohide: true
-      });
+    errorClass: "text-danger",
+    errorElement: "div",
+    submitHandler: function(form) {
+      form.reset();
+      const toast = new bootstrap.Toast($("#signupSuccessToast")[0]);
       toast.show();
-      return false; // prevent reload
+      return false;
     }
-    });
-});
+  });
 
-$(function() {
-    $("#datepicker").datepicker({
-        changeMonth: true,
-        changeYear: true,
-        yearRange: "-100:2007",
-        dateFormat: "mm/dd/yy",
-        maxDate: "-18y"
-    });
 });
+</script>
 
-</script> 
 </body>
 </html> 

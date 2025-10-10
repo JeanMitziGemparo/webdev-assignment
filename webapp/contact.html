@@ -81,10 +81,14 @@ $(document).ready(function () {
   });
 });
 
+   $.validator.addMethod("emailcheck", function(value, element) {
+    return /^[a-zA-Z0-9-_.]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$/.test(value);
+  }, "Please enter a valid email address.");
+
   $("#contactForm").validate({
     rules: {
       name: { required: true, minlength: 2, noSpace: true },
-      email: { required: true, email: true, noSpace: true },
+      email: { required: true, email: true, noSpace: true, emailcheck: true },
       message: { required: true, minlength: 10, noSpace: true}
     },
     messages: {
@@ -94,7 +98,8 @@ $(document).ready(function () {
       },
       email: {
         required: "Please enter your email",
-        email: "Please enter a valid email address"
+        email: "Please enter a valid email address",
+        emailcheck: "Please enter a valid email address"
       },
       message: {
         required: "Please enter your message",
@@ -119,7 +124,7 @@ $(document).ready(function () {
 });
 </script>
 
-<footer class="bg-dark text-white text-center py-3 fixed-bottom">
+<footer class="bg-dark text-white text-center py-3">
     <p class="mb-0">&copy; 2024 Daisy Daze. All rights reserved.</p>
 </footer>
 
