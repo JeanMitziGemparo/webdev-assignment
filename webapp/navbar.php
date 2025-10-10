@@ -27,7 +27,7 @@
         <li class="nav-item"><a class="nav-link" href="./contact.html">Contact</a></li>
         <li class="nav-item"><a class="nav-link" href="./cart.html">Cart</a></li>
         <li class="nav-item"><button type="button" class="btn btn- nav-link" data-bs-toggle="modal" data-bs-target="#authModal">Login / Signup</button></li>
-
+      
   </div>
 </nav>
 
@@ -141,7 +141,7 @@ $(document).ready(function() {
     });
   });
 
-  // Toggle between Login and Signup forms
+  
   $("#showSignup").click(function(e) {
     e.preventDefault();
     $("#loginForm").addClass("d-none");
@@ -156,7 +156,7 @@ $(document).ready(function() {
     $("#modalTitle").text("Login");
   });
 
-  // Custom validation methods
+ 
   $.validator.addMethod("noSpace", function(value) {
     return value.trim().length > 0;
   }, "This field cannot be empty or spaces only.");
@@ -169,7 +169,7 @@ $(document).ready(function() {
     return /^[0-9+]+$/.test(value);
   }, "Please enter a valid contact number.");
 
-  // Initialize datepicker
+  
   $("#datepicker").datepicker({
     changeMonth: true,
     changeYear: true,

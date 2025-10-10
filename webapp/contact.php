@@ -109,7 +109,6 @@ $(document).ready(function () {
     errorClass: "text-danger",
     errorElement: "div",
     submitHandler: function(form) {
-      // Reset form fields
       form.reset();
 
       // Bootstrap toast
@@ -118,7 +117,7 @@ $(document).ready(function () {
       });
       toast.show();
 
-      return false; // prevent reload
+      return false; 
     }
   });
 });
