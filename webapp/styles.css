@@ -65,6 +65,10 @@ body {
   border-radius: 10px;  
 }
 
+.text-center.mb-4 {
+   font-family:'Georgia', serif;
+}
+
 .modal-header {
   background-color: #ffd7e8;
   color: black;
