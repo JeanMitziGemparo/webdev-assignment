@@ -1,72 +1,72 @@
 @import "bootstrap/dist/css/bootstrap.min.css";
 
-/* General background */
+
 body {
   background-color:  #ffd7e8; 
   color: #333;
   font-family: 'Poppins', sans-serif;
 }
 
-/* Navbar */
-.navbar .navbar-brand { /*daisy daze logo */
+.navbar .navbar-brand {
   color: #866ec7 !important;
 }
 
-.lead .heroFlower{
-  background: linear-gradient(45deg, #f06292, #866ec7);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.display-4 {
-  font-family: cursive;
-}
-
-.lead {
-  font-family: cursive;
-  font-size: x-large;
-}
-
 .navbar .nav-link {
-  color: #866ec7 !important; /* mga menu sa navbar */
+  color: #866ec7 !important; 
 }
 
 .navbar .nav-link:hover {
   color: #F8BBD0 !important; 
 }
 
-/* Buttons */
+.hero-slide {
+  height: 50vh; 
+  background-size: contain;
+  background-position: center;
+}
+
+.hero-caption {
+  background: none;
+  text-shadow: 0 0 10px rgba(0,0,0,0.6);
+}
+
 .btn-cart{
-    background-color:#ebd9e2 !important; /* button sa add to cart */
+    background-color:#ebd9e2 !important; 
     border-color: #ebd9e2;
     color: #333;
 }
+
 .btn-cart:hover {
     background-color: #f06292;
     border-color:  #f06292;
     color: #333;
 }
-/* Cards */
+
 .card {
   background-color: #ffffff;
   border: 2px solid #bf9fee; 
   border-radius: 15px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .card-title {
   color: #866ec7;
 }
 
-/* Product images inside cards */
+.card:hover {
+  transform: translateY(-10px); 
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
 .card img {
-  width: 100%;          /* card width*/
-  height: 250px;        /* height ng image */
-  object-fit: cover;    /* crops the image */
+  width: 100%;         
+  height: 250px;       
+  object-fit: cover;   
   border-radius: 10px;  
 }
 
 .modal-header {
-  background-color: #ffd7e8; /* header ng login/signup modal */
+  background-color: #ffd7e8;
   color: black;
   border-top-left-radius: 15px;
   border-top-right-radius: 15px;

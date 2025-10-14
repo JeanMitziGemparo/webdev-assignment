@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>E-Shop - Bootstrap</title>
+  <title>Daisy Daze</title>
 
-  <!-- Bootstrap CSS (comment out to see plain HTML) -->
+ 
   <link href="./dist/styles.css" rel="stylesheet">
 </head>
 <body>
 
-  <!-- NAVBAR -->
+ 
  <div id="navbarContainer"></div>
  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script>
@@ -19,26 +19,47 @@
   });
 </script>
 
-  <!-- HERO -->
-  <header class="position-relative text-center text-white py-5" 
-        style="background:url('images/flowersbg.jpg') center/cover no-repeat;">
-  
-  <!-- Dark overlay -->
-  <div class="position-absolute top-0 start-0 w-100 h-100" 
-       style="background: rgba(0, 0, 0, 0.5);"></div>
+<header>
+  <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="3000">
+  <div class="carousel-inner">
 
-  <!-- Content -->
-  <div class="container position-relative">
-    <h1 class="display-4">Welcome to Daisy Daze</h1>
-    <p class="lead">Color your days with <i class="heroFlower">Flowers</i></p>
+    <div class="carousel-item active">
+      <div class="hero-slide d-flex align-items-center justify-content-center text-center text-white"
+           style="background-image: url('./images/hero1.jpg');">
+        <div class="hero-caption p-4 rounded-4">
+          <h1 class="fw-bold display-5">Bloom with Daisy Daze</h1>
+          <p class="lead fs-5">Discover your perfect style — fresh, floral, and fabulous.</p>
+          <a href="./product.html" class="btn btn-outline-light btn-lg mt-2">Shop Now</a>
+        </div>
+      </div>
+    </div>
+    <div class="carousel-item">
+      <div class="hero-slide d-flex align-items-center justify-content-center text-center text-white"
+           style="background-image: url('./images/hero2.jpg');">
+        <div class="hero-caption p-4 rounded-4">
+          <h1 class="fw-bold display-5">New Arrivals are Here!</h1>
+          <p class="lead fs-5">Shop our latest flower collections before they’re gone.</p>
+          <a href="./product.html" class="btn btn-outline-light btn-lg mt-2">View Collection</a>
+        </div>
+      </div>
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon"></span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+      <span class="carousel-control-next-icon"></span>
+    </button>
   </div>
+</div>
+</div>
+
 </header>
 
 
   <!-- PRODUCTS -->
   <section class="py-5">
     <div class="container">
-      <h2 class="text-center mb-4">Our Featured Products</h2>
+      <h2 class="text-center mb-4">Our Featured Flowers</h2>
       <div class="row g-4">
         <div class="col-md-4">
           <div class="card h-100">
@@ -74,7 +95,7 @@
     </div>
   </section>
 
-  <!-- FOOTER -->
+  
   <footer class="bg-dark text-white text-center py-3">
     <p class="mb-0">&copy; 2024 Daisy Daze. All rights reserved.</p>
 </footer>
