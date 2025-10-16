@@ -3,21 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Daisy Daze</title>
+  <title>Daisy Daze - Products</title>
 
-  <!-- Bootstrap CSS (comment out to see plain HTML) -->
   <link href="./dist/styles.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
 <body>
 
-    <!-- NAVBAR -->
- <div id="navbarContainer"></div>
- <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-<script>
-  $(function() {
-    $("#navbarContainer").load("navbar.html");
-  });
-</script>
+  <!-- NAVBAR -->
+  <div id="navbarContainer"></div>
 
   <!-- Product List -->
   <section class="container py-5">
@@ -28,7 +22,7 @@
           <img src="images/chrysanthemum.jpg" class="card-img-top" alt="Chrysanthemums">
           <div class="card-body text-center">
             <h5 class="card-title">Chrysanthemums</h5>
-            <p class="card-text">₱550 - peaceful and calming</p>
+            <p class="card-text">₱550 - Peaceful and calming</p>
             <a href="./cart.html" class="btn btn-cart">Add to Cart</a>
           </div>
         </div>
@@ -53,7 +47,7 @@
           </div>
         </div>
       </div>
-        <div class="col-md-3">
+      <div class="col-md-3">
         <div class="card">
           <img src="images/camellia.jpg" class="card-img-top" alt="Camellias">
           <div class="card-body text-center">
@@ -63,75 +57,35 @@
           </div>
         </div>
       </div>
-      <div class="col-md-3">
-        <div class="card">
-          <img src="images/peony.jpg" class="card-img-top" alt="Peonies">
-          <div class="card-body text-center">
-            <h5 class="card-title">Peonies</h5>
-            <p class="card-text">₱700 - Luxurious and full blooms</p>
-            <a href="./cart.html" class="btn btn-cart">Add to Cart</a>
-          </div>
-        </div>
-      </div>
-      <div class="col-md-3">
-        <div class="card">
-          <img src="images/lily_of_the_valley.jpg" class="card-img-top" alt="Lily of the Valley">
-          <div class="card-body text-center">
-            <h5 class="card-title">Lily of the Valley</h5>
-            <p class="card-text">₱480 - Small, delicate, and fragrant</p>
-            <a href="./cart.html" class="btn btn-cart">Add to Cart</a>
-          </div>
-        </div>
-      </div>
-       <div class="col-md-3">
-        <div class="card">
-          <img src="images/gardenia.jpg" class="card-img-top" alt="Gardenias">
-          <div class="card-body text-center">
-            <h5 class="card-title">Gardenias</h5>
-            <p class="card-text">₱520 - Creamy, fragrant blossoms</p>
-            <a href="./cart.html" class="btn btn-cart">Add to Cart</a>
-          </div>
-        </div>
-      </div>
-      <div class="col-md-3">
-        <div class="card">
-          <img src="images/freesia.jpg" class="card-img-top" alt="Freesias">
-          <div class="card-body text-center">
-            <h5 class="card-title">Freesias</h5>
-            <p class="card-text">₱320 - Fragrant and colorful</p>
-            <a href="./cart.html" class="btn btn-cart">Add to Cart</a>
-          </div>
-        </div>
-      </div>
+    </div>
+  </section>
 
-  </div>
-</section>
+  <nav aria-label="Product pages">
+    <ul class="pagination justify-content-center mt-5">
+      <li class="page-item">
+        <a class="page-link" href="./product.html" aria-label="Previous">
+          <span aria-hidden="true">&laquo;</span>
+        </a>
+      </li>
+      <li class="page-item"><a class="page-link" href="./product.html">1</a></li>
+      <li class="page-item active"><a class="page-link" href="./product2.html">2</a></li>
+      <li class="page-item disabled">
+        <a class="page-link" href="#" aria-label="Next">
+          <span aria-hidden="true">&raquo;</span>
+        </a>
+      </li>
+    </ul>
+  </nav>
 
-<nav aria-label="Product pages">
-  <ul class="pagination justify-content-center mt-5">
-    <li class="page-item">
-      <a class="page-link" href="./product.html" aria-label="Previous">
-        <span aria-hidden="true">&laquo;</span>
-      </a>
-    </li>
-    <li class="page-item">
-      <a class="page-link" href="./product.html">1</a>
-    </li>
-    <li class="page-item active">
-      <a class="page-link" href="./product2.html">2</a>
-    </li>
-    <li class="page-item disabled">
-      <a class="page-link" href="./product2.html" aria-label="Next">
-        <span aria-hidden="true">&raquo;</span>
-      </a>
-    </li>
-  </ul>
-</nav>
-
-
-<footer class="bg-dark text-white text-center py-3">
+  <footer class="bg-dark text-white text-center py-3">
     <p class="mb-0">&copy; 2024 Daisy Daze. All rights reserved.</p>
-</footer>
+  </footer>
+
+  
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/jquery.validation/1.16.0/jquery.validate.min.js"></script>
+  <script src="./js/auth.js"></script>
 
 </body>
 </html>
